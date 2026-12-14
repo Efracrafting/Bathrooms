@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 43050776}
   - component: {fileID: 43050782}
   - component: {fileID: 43050783}
+  - component: {fileID: 43050784}
   m_Layer: 0
   m_Name: PapuServer
   m_TagString: Untagged
@@ -155,7 +156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.Transports.PurrTransport
   _masterServer: https://purrtransport.purrservers.com/
-  _roomName: Tingle
+  _roomName: p
   _region: 
   _host: 
   _timeoutInSeconds: 5
@@ -284,7 +285,7 @@ Transform:
   m_GameObject: {fileID: 43050775}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -2.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -348,6 +349,28 @@ MonoBehaviour:
   _invertedPathToNearestParent: 
   _directChildren: []
   _networkIdentity: {fileID: 8063884282797963068, guid: c7122d3bcff84424c89e01ab969c9eb5, type: 3}
+  spawnPosition: {x: 0, y: 0, z: 0}
+--- !u!65 &43050784
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 43050775}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 10, y: 2.220446e-16, z: 10}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0

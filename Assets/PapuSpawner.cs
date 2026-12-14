@@ -1,6 +1,6 @@
 using UnityEngine;
 using PurrNet;
-using System;
+
 public class PapuSpawner : NetworkIdentity
 {
     [SerializeField] private NetworkIdentity _networkIdentity;
@@ -9,8 +9,35 @@ public class PapuSpawner : NetworkIdentity
     protected override void OnSpawned()
     {
         base.OnSpawned();
-        spawnPosition = new Vector3(UnityEngine.Random.Range(-5f, 5f), 0f, UnityEngine.Random.Range(-5f, 5f));
-        Instantiate(_networkIdentity, spawnPosition, Quaternion.identity);
-    }   
 
+        networkManager.onPlayerLoadedScene += OnPlayerLoadedScene;
+    }
+
+    private void OnPlayerLoadedScene(PlayerID player, SceneID scene, bool asServer)
+    {
+        // Solo el servidor spawnea
+        if (!asServer)
+            return;
+
+        spawnPosition = new Vector3(
+            Random.Range(-5f, 5f),
+            0f,
+            Random.Range(-5f, 5f)
+        );
+
+        NetworkIdentity papu = Instantiate(
+            _networkIdentity,
+            spawnPosition,
+            Quaternion.identity
+        );
+
+        papu.GiveOwnership(player);
+    }
+
+    protected override void OnDespawned()
+    {
+        networkManager.onPlayerLoadedScene -= OnPlayerLoadedScene;
+
+        base.OnDespawned();
+    }
 }
