@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 43050776}
   - component: {fileID: 43050782}
   - component: {fileID: 43050783}
+  - component: {fileID: 43050784}
   m_Layer: 0
   m_Name: PapuServer
   m_TagString: Untagged
@@ -155,7 +156,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.Transports.PurrTransport
   _masterServer: https://purrtransport.purrservers.com/
-  _roomName: Tingle
+  _roomName: p
   _region: 
   _host: 
   _timeoutInSeconds: 5
@@ -284,7 +285,7 @@ Transform:
   m_GameObject: {fileID: 43050775}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -2.14, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
