@@ -46,8 +46,8 @@ public class PapuMovimiento : NetworkBehaviour
         camara.localRotation =Quaternion.Euler(xRotation, 0f, 0f);
         this.transform.Rotate(Vector3.up * mouseX);
 
-        float horizontal = Input.GetAxisRaw("Horizontal");
-        float vertical = Input.GetAxisRaw("Vertical");
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
 
         Vector3 movement = new Vector3(horizontal, 0, vertical);
 
