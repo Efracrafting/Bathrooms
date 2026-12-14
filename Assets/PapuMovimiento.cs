@@ -7,11 +7,14 @@ public class PapuMovimiento : NetworkBehaviour
     public float speed = 5f;
     public float mouseSensitivity = 200f;
     private float xRotation = 0f;
+    private Rigidbody rb;
+    private Vector3 movement;
     [SerializeField, Range(0, 180)] private float fov = 90f;
 
     private Transform camara;
     void Start()
     {
+        rb = GetComponent<Rigidbody>();
         if (isOwner)
         {
             Cursor.lockState = CursorLockMode.Locked;
@@ -19,13 +22,13 @@ public class PapuMovimiento : NetworkBehaviour
 
             GameObject objeto = new GameObject("papuObjeto");
             objeto.transform.SetParent(this.transform);
-            Vector3 posCam = new Vector3(0f,1.5f,0f);
+            Vector3 posCam = new Vector3(0f,0.95f,0.2f);
             objeto.transform.SetPositionAndRotation(this.transform.position + posCam, this.transform.rotation);
 
             Camera myCam = objeto.AddComponent<Camera>();
             
             myCam.fieldOfView = fov;
-            myCam.nearClipPlane = 0.3f;
+            myCam.nearClipPlane = 0.05f;
             myCam.farClipPlane = 1000f;
             myCam.transform.localScale = Vector3.one;
             camara = objeto.transform;
@@ -46,10 +49,10 @@ public class PapuMovimiento : NetworkBehaviour
         camara.localRotation =Quaternion.Euler(xRotation, 0f, 0f);
         this.transform.Rotate(Vector3.up * mouseX);
 
-        float horizontal = Input.GetAxis("Horizontal");
-        float vertical = Input.GetAxis("Vertical");
+        float horizontal = Input.GetAxisRaw("Horizontal");
+        float vertical = Input.GetAxisRaw("Vertical");
 
-        Vector3 movement = new Vector3(horizontal, 0, vertical);
+        movement = new Vector3(horizontal, 0, vertical);
 
         movement.Normalize();
 
@@ -57,7 +60,19 @@ public class PapuMovimiento : NetworkBehaviour
         {
             movement *= 2f;
         }
-        
-        transform.Translate(movement * speed * Time.deltaTime);
+
+        movement = transform.TransformDirection(movement);
+    }
+
+    void FixedUpdate()
+    {
+        if (!isOwner)
+            return;
+
+        Vector3 velocity = movement * speed;
+
+        rb.linearVelocity = new Vector3(velocity.x, rb.linearVelocity.y, velocity.z);
+
+        rb.AddForce(Vector3.down * 20f, ForceMode.Acceleration);
     }
 }
