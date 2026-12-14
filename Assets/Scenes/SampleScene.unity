@@ -130,7 +130,6 @@ GameObject:
   - component: {fileID: 43050781}
   - component: {fileID: 43050780}
   - component: {fileID: 43050779}
-  - component: {fileID: 43050778}
   - component: {fileID: 43050777}
   - component: {fileID: 43050776}
   - component: {fileID: 43050782}
@@ -155,7 +154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.Transports.PurrTransport
   _masterServer: https://purrtransport.purrservers.com/
-  _roomName: sdfsdfsdf
+  _roomName: 23
   _region: 
   _host: 
   _timeoutInSeconds: 5
@@ -197,27 +196,6 @@ MonoBehaviour:
   _maxTicksPerFrame: 5
   _mtuExceededBehaviour: 2
   _patchLingeringProcessBug: 0
---- !u!65 &43050778
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 43050775}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 10, y: 2.220446e-16, z: 10}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!23 &43050779
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -284,8 +262,8 @@ Transform:
   m_GameObject: {fileID: 43050775}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2.14, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -64, y: 17.82, z: -39.6}
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -537,6 +515,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -3453340161848835122, guid: a9070bac3a16e65499deaf5b69b0d8ce, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3453340161848835122, guid: a9070bac3a16e65499deaf5b69b0d8ce, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3453340161848835122, guid: a9070bac3a16e65499deaf5b69b0d8ce, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -3453340161848835122, guid: a9070bac3a16e65499deaf5b69b0d8ce, type: 3}
       propertyPath: m_LocalPosition.x
       value: 12.136913
       objectReference: {fileID: 0}
@@ -575,6 +565,10 @@ PrefabInstance:
     - target: {fileID: -3453340161848835122, guid: a9070bac3a16e65499deaf5b69b0d8ce, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3453340161848835122, guid: a9070bac3a16e65499deaf5b69b0d8ce, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 643937246941491661, guid: a9070bac3a16e65499deaf5b69b0d8ce, type: 3}
       propertyPath: m_Name
