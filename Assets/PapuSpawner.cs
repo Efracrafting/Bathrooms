@@ -4,7 +4,7 @@ using PurrNet;
 public class PapuSpawner : NetworkIdentity
 {
     [SerializeField] private NetworkIdentity _networkIdentity;
-    private Vector3 spawnPosition = new Vector3(0f, 0f, 0f); //asdasd
+    private Vector3 spawnPosition = new Vector3(0f, 0f, 0f);
 
     protected override void OnSpawned()
     {

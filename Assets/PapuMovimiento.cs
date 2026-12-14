@@ -22,11 +22,11 @@ public class PapuMovimiento : NetworkBehaviour
 
             GameObject objeto = new GameObject("papuObjeto");
             objeto.transform.SetParent(this.transform);
-            Vector3 posCam = new Vector3(0f, 0.95f, 0.2f);
+            Vector3 posCam = new Vector3(0f,0.95f,0.2f);
             objeto.transform.SetPositionAndRotation(this.transform.position + posCam, this.transform.rotation);
 
             Camera myCam = objeto.AddComponent<Camera>();
-
+            
             myCam.fieldOfView = fov;
             myCam.nearClipPlane = 0.05f;
             myCam.farClipPlane = 1000f;
@@ -38,7 +38,7 @@ public class PapuMovimiento : NetworkBehaviour
 
     void Update()
     {
-
+         
         if (!isOwner)
             return;
         float mouseX = Input.GetAxis("Mouse X") * mouseSensitivity * Time.deltaTime;
@@ -46,7 +46,7 @@ public class PapuMovimiento : NetworkBehaviour
 
         xRotation -= mouseY;
         xRotation = Mathf.Clamp(xRotation, -90f, 90f);
-        camara.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        camara.localRotation =Quaternion.Euler(xRotation, 0f, 0f);
         this.transform.Rotate(Vector3.up * mouseX);
 
         float horizontal = Input.GetAxisRaw("Horizontal");
@@ -75,5 +75,4 @@ public class PapuMovimiento : NetworkBehaviour
 
         rb.AddForce(Vector3.down * 20f, ForceMode.Acceleration);
     }
-    //asdasd
 }
