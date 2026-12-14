@@ -17,9 +17,10 @@ GameObject:
   - component: {fileID: 4906017875574745376}
   - component: {fileID: -4484459970548006911}
   - component: {fileID: 2241780775179110450}
+  - component: {fileID: 5446000433399242602}
   m_Layer: 0
   m_Name: PapuPlayer
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -280,6 +281,14 @@ CapsuleCollider:
   m_Height: 1.7118013
   m_Direction: 1
   m_Center: {x: 0, y: 0.35376024, z: -0.04}
+--- !u!81 &5446000433399242602
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2723139611738699278}
+  m_Enabled: 1
 --- !u!1001 &4907231286918417843
 PrefabInstance:
   m_ObjectHideFlags: 0
