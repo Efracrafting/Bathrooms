@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: PurrNet.Runtime::PurrNet.Transports.PurrTransport
   _masterServer: https://purrtransport.purrservers.com/
-  _roomName: ss
+  _roomName: sdfsdfsdf
   _region: 
   _host: 
   _timeoutInSeconds: 5

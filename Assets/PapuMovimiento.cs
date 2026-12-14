@@ -7,6 +7,7 @@ public class PapuMovimiento : NetworkBehaviour
     public float speed = 5f;
     public float mouseSensitivity = 200f;
     private float xRotation = 0f;
+    [SerializeField, Range(0, 180)] private float fov = 90f;
 
     private Transform camara;
     void Start()
@@ -23,11 +24,10 @@ public class PapuMovimiento : NetworkBehaviour
 
             Camera myCam = objeto.AddComponent<Camera>();
             
-            myCam.fieldOfView = 60f;
+            myCam.fieldOfView = fov;
             myCam.nearClipPlane = 0.3f;
             myCam.farClipPlane = 1000f;
             myCam.transform.localScale = Vector3.one;
-            gameObject.tag = "PapuCamara";
             camara = objeto.transform;
         }
 
