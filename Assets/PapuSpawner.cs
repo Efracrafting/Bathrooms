@@ -19,17 +19,9 @@ public class PapuSpawner : NetworkIdentity
         if (!asServer)
             return;
 
-        spawnPosition = new Vector3(
-            Random.Range(-5f, 5f),
-            0f,
-            Random.Range(-5f, 5f)
-        );
+        spawnPosition = new Vector3(this.transform.position.x + Random.Range(-5f, 5f), this.transform.position.y, this.transform.position.z + Random.Range(-5f, 5f));
 
-        NetworkIdentity papu = Instantiate(
-            _networkIdentity,
-            spawnPosition,
-            Quaternion.identity
-        );
+        NetworkIdentity papu = Instantiate(_networkIdentity, spawnPosition, Quaternion.identity);
 
         papu.GiveOwnership(player);
     }
