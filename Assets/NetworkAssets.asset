@@ -17,9 +17,13 @@ MonoBehaviour:
   searchAllIfNoFolder: 1
   linkedNetworkAssets: []
   _enabledTypeNames: []
-  assets: []
+  assets:
+  - {fileID: 8300000, guid: ec5f8e63168606340b4de34ac73a7b54, type: 3}
   _availableTypeNames: []
-  _assetGuids: []
-  _bakedIds: 
-  _bakedAssets: []
-  _bakedPersistentIds: []
+  _assetGuids:
+  - ec5f8e63168606340b4de34ac73a7b54
+  _bakedIds: 00000000i
+  _bakedAssets:
+  - {fileID: 8300000, guid: ec5f8e63168606340b4de34ac73a7b54, type: 3}
+  _bakedPersistentIds:
+  - ec5f8e63168606340b4de34ac73a7b54
